@@ -57,6 +57,8 @@ public final class Pow2
      * @param value to be aligned up.
      * @param alignment to be used, must be a power of 2.
      * @return the value aligned to the next boundary.
+     * @throws IllegalArgumentException if alignment is not a positive power of two
+     * @throws ArithmeticException if the aligned value exceeds Long.MAX_VALUE
      */
     public static long align(final long value, final int alignment)
     {
@@ -64,6 +66,6 @@ public final class Pow2
         {
             throw new IllegalArgumentException("alignment must be a power of 2:" + alignment);
         }
-        return (value + (alignment - 1)) & ~(alignment - 1);
+        return Math.addExact(value, alignment - 1L) & ~(alignment - 1);
     }
 }

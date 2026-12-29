@@ -84,4 +84,22 @@ public class Pow2BoundaryTest
     {
         Pow2.align(137, 3);
     }
+
+    @Test(expected = ArithmeticException.class)
+    public void unrepresentableAlignmentIsRejected()
+    {
+        Pow2.align(Long.MAX_VALUE, 2);
+    }
+
+    @Test
+    public void maximumRepresentableAlignmentIsPreserved()
+    {
+        for (int shift = 0; shift <= 30; shift++)
+        {
+            int alignment = 1 << shift;
+            long max = Long.MAX_VALUE - (alignment - 1L);
+            assertEquals(max, Pow2.align(max, alignment));
+        }
+        assertEquals(Long.MIN_VALUE, Pow2.align(Long.MIN_VALUE, 2));
+    }
 }
