@@ -65,8 +65,7 @@ public class Pow2BoundaryTest
     @Test
     public void positiveAlignmentMatchesIndependentArithmetic()
     {
-        long[] values = {-1073741825L, -17, -1, 0, 1, 2, 127, 137,
-                1073741823L, 1073741824L, 1073741825L};
+        long[] values = {-1073741825L, -17, -1, 0, 1, 2, 127, 137, 1073741823L, 1073741824L, 1073741825L};
         for (int shift = 0; shift <= 30; shift++)
         {
             int alignment = 1 << shift;
