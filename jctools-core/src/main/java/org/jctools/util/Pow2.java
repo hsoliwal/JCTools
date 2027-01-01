@@ -23,8 +23,8 @@ public final class Pow2
 
     /**
      * @param value from which next positive power of two will be found.
-     * @return the next positive power of 2, this value if it is a power of 2. Negative values are mapped to 1.
-     * @throws IllegalArgumentException is value is more than MAX_POW2 or less than 0
+     * @return the next positive power of 2, this value if it is a power of 2. Zero is mapped to 1.
+     * @throws IllegalArgumentException if value is more than MAX_POW2 or less than 0
      */
     public static int roundToPowerOfTwo(final int value)
     {
@@ -43,11 +43,11 @@ public final class Pow2
 
     /**
      * @param value to be tested to see if it is a power of two.
-     * @return true if the value is a power of 2 otherwise false.
+     * @return true if the value is a positive power of 2 otherwise false.
      */
     public static boolean isPowerOfTwo(final int value)
     {
-        return (value & (value - 1)) == 0;
+        return value > 0 && (value & (value - 1)) == 0;
     }
 
     /**
@@ -57,6 +57,8 @@ public final class Pow2
      * @param value to be aligned up.
      * @param alignment to be used, must be a power of 2.
      * @return the value aligned to the next boundary.
+     * @throws IllegalArgumentException if alignment is not a positive power of two
+     * @throws ArithmeticException if the aligned value exceeds Long.MAX_VALUE
      */
     public static long align(final long value, final int alignment)
     {
@@ -64,6 +66,6 @@ public final class Pow2
         {
             throw new IllegalArgumentException("alignment must be a power of 2:" + alignment);
         }
-        return (value + (alignment - 1)) & ~(alignment - 1);
+        return Math.addExact(value, alignment - 1L) & ~(alignment - 1);
     }
 }

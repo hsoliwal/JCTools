@@ -1,0 +1,9 @@
+# Qualification: positive power-of-two alignment
+
+Baseline JCTools master `c89b2b4150067b7d3d9d7151daed087be5289325`. Exact six source/test/build/license files checked against Git blob identities and sizes. Existing Pow2Test and separate boundary test compiled with Java21.0.2 --release 8 and strict lint, using real JUnit4 via JUnit Platform Vintage 1.11.4.
+
+RED: 11 selected tests; 7 passed, 4 failed because isPowerOfTwo(0) and isPowerOfTwo(Integer.MIN_VALUE) returned true and align(137,0) and align(137,Integer.MIN_VALUE) did not throw. The power-of-two bit identity assumes a strictly positive operand. Candidate: require value > 0, preserve bit-mask expression and align exception for invalid alignment. Correct contradictory roundToPowerOfTwo Javadoc (zero maps to one; negative throws per existing test). No API/signature change.
+
+GREEN: strict main/test lint+compile again, 11/11 real JUnit tests under mixed and -Xint Java21, no skipped/failures. Valid positive powers/neighbours and positive alignments checked by independent arithmetic over shifts 0..30 and selected signed values (representable results only). No change to alignment overflow behavior beyond invalid alignment arguments.
+
+Caller review: all 494 Java file responses at exact default tree with source SHA metadata, 10 symbol-hit files. Core MpscCompoundQueue checks positive queueParallelism; benchmarks use constant 8; fixed-size channel alignment uses positive message-indicator constant. Four experimental queue constructors route invalid zero through roundToPowerOfTwo (existing 0→1 rule) rather than old zero-sized mask calculation, and negative sign-bit input follows existing explicit negative-round rejection. Full queue constructor/concurrency/native/offheap tests and full reactor/hosted CI remain unqualified. This is a scoped utility gate, not full fork release or merge.
